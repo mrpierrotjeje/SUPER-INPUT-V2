@@ -1,0 +1,7 @@
+SUPER INPUT BUFFER v1.2.0 (Geode 6.0.0 / Geometry Dash 2.2091)
+
+1. Sube a tu repositorio: src/main.cpp y mod.json (el resto no cambio).
+2. Actions -> Build Mod -> descarga el artefacto "SuperInputBuffer-geode" (contiene el .geode).
+3. Copia el .geode a Geometry Dash/geode/mods/
+
+Ajustes en el juego: Geode -> Mods -> Super Input Buffer -> Ajustes.

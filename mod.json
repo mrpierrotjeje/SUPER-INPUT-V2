@@ -1,0 +1,140 @@
+{
+    "geode": "6.0.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
+    "id": "mrpierrotjeje.super_input_buffer",
+    "name": "Super Input Buffer",
+    "version": "v1.2.0",
+    "developer": "mrpierrotjeje",
+    "description": "Corrector de clicks tempranos: si das click antes de tiempo, el mod lo retiene y lo ejecuta en el tick perfecto (aterrizaje u orbe) o tras un retraso fijo. Ventana maxima: 80 ticks. Configurable por modo de juego.",
+    "settings": {
+        "enabled": {
+            "type": "bool",
+            "name": "Activar mod",
+            "default": true
+        },
+        "preset": {
+            "type": "string",
+            "name": "Preset",
+            "description": "Suave = 4 ticks, Normal = 12, Agresivo = 30. 'Personalizado' usa la ventana de abajo.",
+            "default": "Personalizado",
+            "one-of": [
+                "Personalizado",
+                "Suave",
+                "Normal",
+                "Agresivo"
+            ]
+        },
+        "strategy": {
+            "type": "string",
+            "name": "Estrategia",
+            "description": "Esperar momento perfecto: el click se ejecuta al aterrizar o al tocar un orbe. Retraso fijo: se ejecuta tras N ticks.",
+            "default": "Esperar momento perfecto",
+            "one-of": [
+                "Esperar momento perfecto",
+                "Retraso fijo"
+            ]
+        },
+        "buffer-ticks": {
+            "type": "int",
+            "name": "Ventana personalizada (ticks)",
+            "description": "Cuantos ticks antes de aterrizar se recuerda un click. Maximo 80.",
+            "default": 12,
+            "min": 1,
+            "max": 80,
+            "control": {
+                "slider": true,
+                "slider-step": 1
+            }
+        },
+        "fixed-delay": {
+            "type": "int",
+            "name": "Retraso fijo (ticks)",
+            "description": "Solo con la estrategia 'Retraso fijo'. Maximo 80.",
+            "default": 6,
+            "min": 1,
+            "max": 80,
+            "control": {
+                "slider": true,
+                "slider-step": 1
+            }
+        },
+        "hold-ticks": {
+            "type": "int",
+            "name": "Duracion del click virtual (ticks)",
+            "description": "Cuantos ticks se mantiene presionado el click que reproduce el buffer.",
+            "default": 2,
+            "min": 1,
+            "max": 10,
+            "control": {
+                "slider": true,
+                "slider-step": 1
+            }
+        },
+        "orb-assist": {
+            "type": "bool",
+            "name": "Asistir orbes",
+            "description": "Un click temprano tambien se ejecuta justo al tocar un orbe.",
+            "default": true
+        },
+        "flight-orbs": {
+            "type": "bool",
+            "name": "Orbes en nave/UFO/wave/swing",
+            "description": "Experimental. Por defecto estos modos no se tocan: su click siempre es valido.",
+            "default": false
+        },
+        "buffer-p1": {
+            "type": "bool",
+            "name": "Buffer en Jugador 1",
+            "default": true
+        },
+        "buffer-p2": {
+            "type": "bool",
+            "name": "Buffer en Jugador 2 (dual)",
+            "default": true
+        },
+        "mode-cube": {
+            "type": "bool",
+            "name": "Buffer en cubo",
+            "default": true
+        },
+        "mode-ball": {
+            "type": "bool",
+            "name": "Buffer en bola",
+            "default": true
+        },
+        "mode-robot": {
+            "type": "bool",
+            "name": "Buffer en robot",
+            "default": true
+        },
+        "mode-spider": {
+            "type": "bool",
+            "name": "Buffer en arana",
+            "default": true
+        },
+        "practice-only": {
+            "type": "bool",
+            "name": "Solo en modo practica",
+            "default": false
+        },
+        "tps": {
+            "type": "int",
+            "name": "TPS del juego",
+            "description": "Solo para convertir ticks a milisegundos en el log (240 por defecto).",
+            "default": 240,
+            "min": 60,
+            "max": 1000
+        },
+        "log-stats": {
+            "type": "bool",
+            "name": "Log de ticks",
+            "description": "Escribe en el log de Geode los ticks entre tu click y el aterrizaje.",
+            "default": false
+        }
+    }
+}
